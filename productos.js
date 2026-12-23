@@ -1,31 +1,26 @@
-
 const productos = [
   {
+    id: 1,
     nombre: "Franela negra",
     tipo: "franela",
-    talla: "M",
+    tallas: ["S", "M", "L"],
     precio: 10,
     imagen: "imagenes/franela-negra.jpg"
   },
   {
-    nombre: "Franela blanca",
-    tipo: "franela",
-    talla: "L",
-    precio: 10,
-    imagen: "imagenes/franela-blanca.jpg"
-  },
-  {
+    id: 2,
     nombre: "Short azul",
     tipo: "short",
-    talla: "S",
+    tallas: ["S"],
     precio: 12,
     imagen: "imagenes/short-azul.jpg"
   },
   {
-    nombre: "Conjunto deportivo",
-    tipo: ["conjunto", "top", "leggin"]
-    talla: "M",
-    precio: 25,
-    imagen: "imagenes/conjunto-deportivo.jpg"
+    id: 3,
+    nombre: "Top deportivo",
+    tipo: "top",
+    tallas: ["M"],
+    precio: 15,
+    imagen: "imagenes/top-deportivo.jpg"
   }
 ];
