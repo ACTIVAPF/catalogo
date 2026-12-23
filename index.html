@@ -292,6 +292,11 @@ h1 {
 
     <br><br>
 
+    <button class="cerrar" id="vaciarCarrito">
+      Vaciar carrito
+    </button>
+
+    <br><br>
     <button class="cerrar" id="cerrarCarrito">
       Seguir comprando
     </button>
@@ -626,6 +631,16 @@ function cambiarCantidad(indice, cambio) {
 
 }
 
+// Vaciar carrito
+document.getElementById("vaciarCarrito").addEventListener("click", () => {
+  if (carrito.length === 0) return;
+
+  if (confirm("¿Seguro que quieres vaciar el carrito?")) {
+    carrito = [];
+    guardarCarrito();
+    actualizarCarrito();
+  }
+});
 // Abrir y cerrar carrito
 document.getElementById("abrirCarrito").addEventListener("click", () => {
   document.getElementById("ventanaCarrito").style.display = "flex";
