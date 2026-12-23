@@ -23,7 +23,7 @@ const productos = [
   },
   {
     nombre: "Conjunto deportivo",
-    tipo: "conjunto",
+    tipo: ["conjunto", "top", "leggin"]
     talla: "M",
     precio: 25,
     imagen: "imagenes/conjunto-deportivo.jpg"
