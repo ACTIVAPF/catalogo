@@ -63,6 +63,7 @@
     <select id="tipo">
       <option value="todos">Todas las prendas</option>
       <option value="chaqueta">Chaquetas y buzos</option>
+      <option value="conjunto">Conjuntos</option>
       <option value="enterizo">Enterizos</option>
       <option value="franela">Franelas</option>
       <option value="medias">Medias</option>
@@ -102,7 +103,12 @@
       <p>Precio: $12</p>
     </div>
   </div>
-
+    <div class="prenda" data-tipo="conjunto top leggin" data-talla="M">
+      <img src="https://placehold.co/300x400" alt="Conjunto deportivo">
+      <h2>Conjunto deportivo</h2>
+      <p>Talla: M</p>
+      <p>Precio: $25</p>
+    </div>
   <script>
     const tipo = document.getElementById('tipo');
     const talla = document.getElementById('talla');
@@ -112,7 +118,7 @@
     function filtrar() {
       let visibles = 0;
       prendas.forEach(function (prenda) {
-        const okTipo = tipo.value === 'todos' || prenda.dataset.tipo === tipo.value;
+        const okTipo = tipo.value === 'todos' || prenda.dataset.tipo.split(' ').includes(tipo.value);
         const okTalla = talla.value === 'todas' || prenda.dataset.talla === talla.value;
         prenda.hidden = !(okTipo && okTalla);
         if (!prenda.hidden) visibles++;
