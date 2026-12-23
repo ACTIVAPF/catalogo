@@ -2,185 +2,564 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ACTIVA PF - Catálogo</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACTIVA PF - Catálogo</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap" rel="stylesheet">
 
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      margin: 0;
-      padding: 16px;
-      background: #f5f5f5;
-    }
+<style>
+* {
+  box-sizing: border-box;
+}
 
-    h1 {
-      text-align: center;
-      font-family: 'Climate Crisis', sans-serif;
-      font-weight: 400;
-    }
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #f5f5f5;
+  color: #222;
+}
 
-    .filtros {
-      display: flex;
-      justify-content: center;
-      gap: 8px;
-      margin-bottom: 16px;
-      flex-wrap: wrap;
-    }
+h1 {
+  text-align: center;
+  font-family: 'Climate Crisis', sans-serif;
+  font-weight: 400;
+}
 
-    .filtros select {
-      padding: 8px;
-      font-size: 16px;
-    }
+.encabezado {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
 
-    #vacio {
-      text-align: center;
-    }
+.encabezado h1 {
+  flex: 1;
+}
 
-    .catalogo {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
-      gap: 12px;
-    }
+#abrirCarrito {
+  border: none;
+  background: #222;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 15px;
+}
 
-    .prenda {
-      background: white;
-      border-radius: 10px;
-      padding: 8px;
-    }
+.filtros {
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+  margin-bottom: 20px;
+  flex-wrap: wrap;
+}
 
-    .prenda img {
-      width: 100%;
-      border-radius: 6px;
-      display: block;
-    }
+.filtros select,
+.selector-talla {
+  padding: 9px;
+  font-size: 15px;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+}
 
-    .prenda h2 {
-      font-size: 16px;
-    }
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: auto;
+}
 
-    @media (min-width: 700px) {
-      .catalogo {
-        grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-        max-width: 1100px;
-        margin: 0 auto;
-      }
-    }
-  </style>
+.prenda {
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.prenda img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.prenda h2 {
+  font-size: 16px;
+}
+
+.precio {
+  font-weight: bold;
+}
+
+.selector-talla {
+  width: 100%;
+  margin-bottom: 10px;
+}
+
+.agregar {
+  width: 100%;
+  padding: 11px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+.agregar:hover,
+#abrirCarrito:hover {
+  background: #444;
+}
+
+#vacio {
+  text-align: center;
+}
+
+#ventanaCarrito {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+#contenidoCarrito {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.carrito-producto {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.carrito-producto h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.controles button {
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+.eliminar {
+  margin-left: auto;
+  color: #b00020;
+}
+
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+  margin: 20px 0;
+}
+
+.boton-whatsapp {
+  width: 100%;
+  padding: 14px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cerrar {
+  background: #eee;
+  border: none;
+  padding: 10px 14px;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+@media (min-width: 700px) {
+  .catalogo {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}
+</style>
 </head>
 
 <body>
 
+<div class="encabezado">
   <h1>ACTIVA PF</h1>
 
-  <div class="filtros">
+  <button id="abrirCarrito">
+    🛒 Carrito (<span id="contador">0</span>)
+  </button>
+</div>
 
-    <select id="tipo">
-      <option value="todos">Todas las prendas</option>
-      <option value="chaqueta">Chaquetas y buzos</option>
-      <option value="conjunto">Conjuntos</option>
-      <option value="enterizo">Enterizos</option>
-      <option value="franela">Franelas</option>
-      <option value="medias">Medias</option>
-      <option value="leggin">Leggins</option>
-      <option value="short">Shorts</option>
-      <option value="top">Tops</option>
-      <option value="vestido">Vestidos</option>
-    </select>
+<div class="filtros">
 
-    <select id="talla">
-      <option value="todas">Todas las tallas</option>
-      <option value="S">S</option>
-      <option value="M">M</option>
-      <option value="L">L</option>
-    </select>
+  <select id="tipo">
+    <option value="todos">Todas las prendas</option>
+    <option value="chaqueta">Chaquetas y buzos</option>
+    <option value="conjunto">Conjuntos</option>
+    <option value="enterizo">Enterizos</option>
+    <option value="franela">Franelas</option>
+    <option value="medias">Medias</option>
+    <option value="leggin">Leggins</option>
+    <option value="short">Shorts</option>
+    <option value="top">Tops</option>
+    <option value="vestido">Vestidos</option>
+  </select>
+
+  <select id="talla">
+    <option value="todas">Todas las tallas</option>
+    <option value="S">S</option>
+    <option value="M">M</option>
+    <option value="L">L</option>
+  </select>
+
+</div>
+
+<p id="vacio" hidden>
+  No hay prendas con esos filtros.
+</p>
+
+<div class="catalogo" id="catalogo"></div>
+
+<div id="ventanaCarrito">
+  <div id="contenidoCarrito">
+
+    <h2>Mi carrito</h2>
+
+    <div id="listaCarrito"></div>
+
+    <p class="total" id="total"></p>
+
+    <button class="boton-whatsapp" id="enviarWhatsApp">
+      Enviar pedido por WhatsApp
+    </button>
+
+    <br><br>
+
+    <button class="cerrar" id="cerrarCarrito">
+      Seguir comprando
+    </button>
 
   </div>
+</div>
 
-  <p id="vacio" hidden>
-    No hay prendas con esos filtros.
-  </p>
+<script src="productos.js"></script>
 
-  <div class="catalogo" id="catalogo"></div>
+<script>
 
-  <script src="productos.js"></script>
+// Número de WhatsApp del negocio
+const WHATSAPP = "584128892830";
 
-  <script>
+// Elementos de la página
+const catalogo = document.getElementById("catalogo");
+const tipo = document.getElementById("tipo");
+const talla = document.getElementById("talla");
+const vacio = document.getElementById("vacio");
 
-    const tipo = document.getElementById('tipo');
-    const talla = document.getElementById('talla');
-    const catalogo = document.getElementById('catalogo');
-    const vacio = document.getElementById('vacio');
+// Recuperar carrito guardado
+let carrito = JSON.parse(
+  localStorage.getItem("carritoActivaPF") || "[]"
+);
 
-    // Generar las tarjetas automáticamente
+// Guardar cambios del carrito
+function guardarCarrito() {
+  localStorage.setItem(
+    "carritoActivaPF",
+    JSON.stringify(carrito)
+  );
+}
 
-    function mostrarProductos(lista) {
+// Mostrar productos
+function mostrarProductos(lista) {
 
-      catalogo.innerHTML = '';
+  catalogo.innerHTML = "";
 
-      lista.forEach(prenda => {
+  lista.forEach(prenda => {
 
-        const tarjeta = document.createElement('div');
-        tarjeta.className = 'prenda';
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "prenda";
 
-        const imagen = document.createElement('img');
-        imagen.src = prenda.imagen;
-        imagen.alt = prenda.nombre;
-        imagen.loading = 'lazy';
+    const imagen = document.createElement("img");
+    imagen.src = prenda.imagen;
+    imagen.alt = prenda.nombre;
+    imagen.loading = "lazy";
 
-        const nombre = document.createElement('h2');
-        nombre.textContent = prenda.nombre;
+    const nombre = document.createElement("h2");
+    nombre.textContent = prenda.nombre;
 
-        const tallaTexto = document.createElement('p');
-        tallaTexto.textContent = 'Talla: ' + prenda.talla;
+    const precio = document.createElement("p");
+    precio.className = "precio";
+    precio.textContent = "$" + prenda.precio;
 
-        const precio = document.createElement('p');
-        precio.textContent = 'Precio: $' + prenda.precio;
+    const selector = document.createElement("select");
+    selector.className = "selector-talla";
 
-        tarjeta.append(imagen, nombre, tallaTexto, precio);
+    selector.setAttribute("aria-label", "Seleccionar talla de " + prenda.nombre);
 
-        catalogo.appendChild(tarjeta);
+    const tallas = prenda.tallas || [prenda.talla];
 
-      });
+    tallas.forEach(t => {
+      const opcion = document.createElement("option");
+      opcion.value = t;
+      opcion.textContent = "Talla " + t;
+      selector.appendChild(opcion);
+    });
 
-      vacio.hidden = lista.length > 0;
-    }
+    const boton = document.createElement("button");
+    boton.className = "agregar";
+    boton.textContent = "Añadir al carrito";
 
-    // Aplicar filtros
+    boton.addEventListener("click", () => {
 
-    function filtrar() {
+      agregarAlCarrito(prenda, selector.value);
 
-      const resultado = productos.filter(prenda => {
+    });
 
-        const tipos = Array.isArray(prenda.tipo)
-          ? prenda.tipo
-          : [prenda.tipo];
+    tarjeta.append(
+      imagen,
+      nombre,
+      precio,
+      selector,
+      boton
+    );
 
-        const okTipo =
-          tipo.value === 'todos' ||
-          tipos.includes(tipo.value);
+    catalogo.appendChild(tarjeta);
 
-        const okTalla =
-          talla.value === 'todas' ||
-          prenda.talla === talla.value;
+  });
 
-        return okTipo && okTalla;
+  vacio.hidden = lista.length > 0;
+}
 
-      });
+// Filtrar productos
+function filtrar() {
 
-      mostrarProductos(resultado);
-    }
+  const resultado = productos.filter(prenda => {
 
-    tipo.addEventListener('change', filtrar);
-    talla.addEventListener('change', filtrar);
+    const tipos = Array.isArray(prenda.tipo)
+      ? prenda.tipo
+      : [prenda.tipo];
 
-    // Mostrar catálogo inicial
+    const tallas = prenda.tallas || [prenda.talla];
 
-    mostrarProductos(productos);
+    const okTipo =
+      tipo.value === "todos" ||
+      tipos.includes(tipo.value);
 
-  </script>
+    const okTalla =
+      talla.value === "todas" ||
+      tallas.includes(talla.value);
+
+    return okTipo && okTalla;
+
+  });
+
+  mostrarProductos(resultado);
+}
+
+// Añadir producto al carrito
+function agregarAlCarrito(prenda, tallaSeleccionada) {
+
+  const existente = carrito.find(item =>
+    item.id === prenda.id &&
+    item.talla === tallaSeleccionada
+  );
+
+  if (existente) {
+
+    existente.cantidad++;
+
+  } else {
+
+    carrito.push({
+      id: prenda.id,
+      nombre: prenda.nombre,
+      talla: tallaSeleccionada,
+      precio: Number(prenda.precio),
+      cantidad: 1
+    });
+
+  }
+
+  guardarCarrito();
+  actualizarCarrito();
+
+  alert("Prenda añadida al carrito.");
+
+}
+
+// Actualizar carrito
+function actualizarCarrito() {
+
+  const cantidad = carrito.reduce(
+    (suma, item) => suma + item.cantidad,
+    0
+  );
+
+  document.getElementById("contador").textContent = cantidad;
+
+  const lista = document.getElementById("listaCarrito");
+
+  lista.innerHTML = "";
+
+  carrito.forEach((item, indice) => {
+
+    const producto = document.createElement("div");
+    producto.className = "carrito-producto";
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = item.nombre;
+
+    const detalle = document.createElement("p");
+    detalle.textContent =
+      "Talla: " + item.talla +
+      " | Precio: $" + item.precio;
+
+    const controles = document.createElement("div");
+    controles.className = "controles";
+
+    const menos = document.createElement("button");
+    menos.textContent = "−";
+
+    menos.addEventListener("click", () => {
+      cambiarCantidad(indice, -1);
+    });
+
+    const numero = document.createElement("span");
+    numero.textContent = item.cantidad;
+
+    const mas = document.createElement("button");
+    mas.textContent = "+";
+
+    mas.addEventListener("click", () => {
+      cambiarCantidad(indice, 1);
+    });
+
+    const eliminar = document.createElement("button");
+    eliminar.textContent = "Eliminar";
+    eliminar.className = "eliminar";
+
+    eliminar.addEventListener("click", () => {
+      carrito.splice(indice, 1);
+      guardarCarrito();
+      actualizarCarrito();
+    });
+
+    controles.append(menos, numero, mas, eliminar);
+
+    producto.append(nombre, detalle, controles);
+
+    lista.appendChild(producto);
+
+  });
+
+  const total = carrito.reduce(
+    (suma, item) => suma + item.precio * item.cantidad,
+    0
+  );
+
+  document.getElementById("total").textContent =
+    "Total: $" + total.toFixed(2);
+
+  if (carrito.length === 0) {
+    lista.textContent = "Tu carrito está vacío.";
+    document.getElementById("total").textContent = "Total: $0.00";
+  }
+
+}
+
+// Modificar cantidades
+function cambiarCantidad(indice, cambio) {
+
+  carrito[indice].cantidad += cambio;
+
+  if (carrito[indice].cantidad <= 0) {
+    carrito.splice(indice, 1);
+  }
+
+  guardarCarrito();
+  actualizarCarrito();
+
+}
+
+// Abrir y cerrar carrito
+document.getElementById("abrirCarrito").addEventListener("click", () => {
+  document.getElementById("ventanaCarrito").style.display = "flex";
+});
+
+document.getElementById("cerrarCarrito").addEventListener("click", () => {
+  document.getElementById("ventanaCarrito").style.display = "none";
+});
+
+// Enviar pedido por WhatsApp
+document.getElementById("enviarWhatsApp").addEventListener("click", () => {
+
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío.");
+    return;
+  }
+
+  let mensaje = "Hola, estoy interesado en realizar el siguiente pedido de ACTIVA PF:\n\n";
+
+  carrito.forEach(item => {
+
+    mensaje +=
+      "• " + item.nombre +
+      "\n  Talla: " + item.talla +
+      "\n  Cantidad: " + item.cantidad +
+      "\n  Precio: $" + item.precio +
+      "\n  Subtotal: $" + (item.precio * item.cantidad).toFixed(2) +
+      "\n\n";
+
+  });
+
+  const total = carrito.reduce(
+    (suma, item) => suma + item.precio * item.cantidad,
+    0
+  );
+
+  mensaje += "TOTAL: $" + total.toFixed(2);
+  mensaje += "\n\nQuisiera consultar la disponibilidad. ¡Gracias!";
+
+  const url =
+    "https://wa.me/" + WHATSAPP +
+    "?text=" + encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+
+});
+
+// Filtros
+tipo.addEventListener("change", filtrar);
+talla.addEventListener("change", filtrar);
+
+// Inicializar catálogo y carrito
+mostrarProductos(productos);
+actualizarCarrito();
+
+</script>
 
 </body>
 </html>
