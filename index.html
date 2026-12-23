@@ -58,64 +58,36 @@
 </head>
 <body>
   <h1>ACTIVA PF</h1>
-    <select id="tipo">
-    <option value="todos">Todas las prendas</option>
-    <option value="franela">Franelas</option>
-    <option value="short">Shorts</option>
-  </select>
-  <div class="filtros">
+
+  <!-- NUEVO: menú de tipo de prenda -->
   <select id="tipo">
     <option value="todos">Todas las prendas</option>
     <option value="franela">Franelas</option>
     <option value="short">Shorts</option>
   </select>
-  <select id="talla">
-    <option value="todas">Todas las tallas</option>
-    <option value="S">S</option>
-    <option value="M">M</option>
-    <option value="L">L</option>
-  </select>
-</div>
-<p id="vacio" hidden>No hay prendas con esos filtros.</p>
+
   <div class="catalogo">
-  <div class="prenda" data-tipo="franela" data-talla="M">
-  <img src="https://placehold.co/300x400" alt="Franela negra">
-  <h2>Franela negra</h2>
-  <p>Talla: M</p>
-  <p>Precio: $10</p>
-  </div>
-  <div class="prenda" data-tipo="franela" data-talla="M">
-  <img src="https://placehold.co/300x400" alt="Franela negra">
-  <h2>Franela negra</h2>
-  <p>Talla: M</p>
-  <p>Precio: $10</p>
-  </div>
-  <div class="prenda" data-tipo="short" data-talla="S">
-  <img src="https://placehold.co/300x400" alt="Short azul">
-  <h2>Short azul</h2>
-  <p>Talla: S</p>
-  <p>Precio: $12</p>
-  </div>
-  </div>
-  <script>
-  const tipo = document.getElementById('tipo');
-  const talla = document.getElementById('talla');
-  const prendas = document.querySelectorAll('.prenda');
-  const vacio = document.getElementById('vacio');
+    <div class="prenda" data-tipo="franela" data-talla="M">
+      <img src="https://placehold.co/300x400" alt="Franela negra">
+      <h2>Franela negra</h2>
+      <p>Talla: M</p>
+      <p>Precio: $10</p>
+    </div>
 
-  function filtrar() {
-    let visibles = 0;
-    prendas.forEach(function (prenda) {
-      const okTipo = tipo.value === 'todos' || prenda.dataset.tipo === tipo.value;
-      const okTalla = talla.value === 'todas' || prenda.dataset.talla === talla.value;
-      prenda.hidden = !(okTipo && okTalla);
-      if (!prenda.hidden) visibles++;
-    });
-    vacio.hidden = visibles > 0;
-  }
+    <!-- CAMBIADO: antes era igual a la primera -->
+    <div class="prenda" data-tipo="franela" data-talla="L">
+      <img src="https://placehold.co/300x400" alt="Franela blanca">
+      <h2>Franela blanca</h2>
+      <p>Talla: L</p>
+      <p>Precio: $10</p>
+    </div>
 
-  tipo.addEventListener('change', filtrar);
-  talla.addEventListener('change', filtrar);
-</script>
+    <div class="prenda" data-tipo="short" data-talla="S">
+      <img src="https://placehold.co/300x400" alt="Short azul">
+      <h2>Short azul</h2>
+      <p>Talla: S</p>
+      <p>Precio: $12</p>
+    </div>
+  </div>
 </body>
 </html>
