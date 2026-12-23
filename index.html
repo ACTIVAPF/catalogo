@@ -1,10 +1,13 @@
+
 <!DOCTYPE html>
 <html lang="es">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Catálogo</title>
+  <title>ACTIVA PF - Catálogo</title>
+
   <link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap" rel="stylesheet">
+
   <style>
     body {
       font-family: Arial, sans-serif;
@@ -12,41 +15,52 @@
       padding: 16px;
       background: #f5f5f5;
     }
+
     h1 {
       text-align: center;
       font-family: 'Climate Crisis', sans-serif;
       font-weight: 400;
     }
+
     .filtros {
       display: flex;
       justify-content: center;
       gap: 8px;
       margin-bottom: 16px;
+      flex-wrap: wrap;
     }
+
     .filtros select {
       padding: 8px;
       font-size: 16px;
     }
+
     #vacio {
       text-align: center;
     }
+
     .catalogo {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
       gap: 12px;
     }
+
     .prenda {
       background: white;
       border-radius: 10px;
       padding: 8px;
     }
+
     .prenda img {
       width: 100%;
       border-radius: 6px;
+      display: block;
     }
+
     .prenda h2 {
       font-size: 16px;
     }
+
     @media (min-width: 700px) {
       .catalogo {
         grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
@@ -56,10 +70,13 @@
     }
   </style>
 </head>
+
 <body>
+
   <h1>ACTIVA PF</h1>
 
   <div class="filtros">
+
     <select id="tipo">
       <option value="todos">Todas las prendas</option>
       <option value="chaqueta">Chaquetas y buzos</option>
@@ -72,63 +89,98 @@
       <option value="top">Tops</option>
       <option value="vestido">Vestidos</option>
     </select>
+
     <select id="talla">
       <option value="todas">Todas las tallas</option>
       <option value="S">S</option>
       <option value="M">M</option>
       <option value="L">L</option>
     </select>
+
   </div>
-  <p id="vacio" hidden>No hay prendas con esos filtros.</p>
 
-  <div class="catalogo">
-    <div class="prenda" data-tipo="franela" data-talla="M">
-      <img src="https://placehold.co/300x400" alt="Franela negra">
-      <h2>Franela negra</h2>
-      <p>Talla: M</p>
-      <p>Precio: $10</p>
-    </div>
+  <p id="vacio" hidden>
+    No hay prendas con esos filtros.
+  </p>
 
-    <div class="prenda" data-tipo="franela" data-talla="L">
-      <img src="https://placehold.co/300x400" alt="Franela blanca">
-      <h2>Franela blanca</h2>
-      <p>Talla: L</p>
-      <p>Precio: $10</p>
-    </div>
+  <div class="catalogo" id="catalogo"></div>
 
-    <div class="prenda" data-tipo="short" data-talla="S">
-      <img src="https://placehold.co/300x400" alt="Short azul">
-      <h2>Short azul</h2>
-      <p>Talla: S</p>
-      <p>Precio: $12</p>
-    </div>
-    
-    <div class="prenda" data-tipo="conjunto top leggin" data-talla="M">
-      <img src="https://placehold.co/300x400" alt="Conjunto deportivo">
-      <h2>Conjunto deportivo</h2>
-      <p>Talla: M</p>
-      <p>Precio: $25</p>
-    </div>
-  </div>
+  <script src="productos.js"></script>
+
   <script>
+
     const tipo = document.getElementById('tipo');
     const talla = document.getElementById('talla');
-    const prendas = document.querySelectorAll('.prenda');
+    const catalogo = document.getElementById('catalogo');
     const vacio = document.getElementById('vacio');
 
-    function filtrar() {
-      let visibles = 0;
-      prendas.forEach(function (prenda) {
-        const okTipo = tipo.value === 'todos' || prenda.dataset.tipo.split(' ').includes(tipo.value);
-        const okTalla = talla.value === 'todas' || prenda.dataset.talla === talla.value;
-        prenda.hidden = !(okTipo && okTalla);
-        if (!prenda.hidden) visibles++;
+    // Generar las tarjetas automáticamente
+
+    function mostrarProductos(lista) {
+
+      catalogo.innerHTML = '';
+
+      lista.forEach(prenda => {
+
+        const tarjeta = document.createElement('div');
+        tarjeta.className = 'prenda';
+
+        const imagen = document.createElement('img');
+        imagen.src = prenda.imagen;
+        imagen.alt = prenda.nombre;
+        imagen.loading = 'lazy';
+
+        const nombre = document.createElement('h2');
+        nombre.textContent = prenda.nombre;
+
+        const tallaTexto = document.createElement('p');
+        tallaTexto.textContent = 'Talla: ' + prenda.talla;
+
+        const precio = document.createElement('p');
+        precio.textContent = 'Precio: $' + prenda.precio;
+
+        tarjeta.append(imagen, nombre, tallaTexto, precio);
+
+        catalogo.appendChild(tarjeta);
+
       });
-      vacio.hidden = visibles > 0;
+
+      vacio.hidden = lista.length > 0;
+    }
+
+    // Aplicar filtros
+
+    function filtrar() {
+
+      const resultado = productos.filter(prenda => {
+
+        const tipos = Array.isArray(prenda.tipo)
+          ? prenda.tipo
+          : [prenda.tipo];
+
+        const okTipo =
+          tipo.value === 'todos' ||
+          tipos.includes(tipo.value);
+
+        const okTalla =
+          talla.value === 'todas' ||
+          prenda.talla === talla.value;
+
+        return okTipo && okTalla;
+
+      });
+
+      mostrarProductos(resultado);
     }
 
     tipo.addEventListener('change', filtrar);
     talla.addEventListener('change', filtrar);
+
+    // Mostrar catálogo inicial
+
+    mostrarProductos(productos);
+
   </script>
+
 </body>
 </html>
