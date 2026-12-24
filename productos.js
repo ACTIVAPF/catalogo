@@ -177,11 +177,11 @@ const productos = [
   },
 {
     id: 27,
-    nombre: "mono negro casual",
-    tipo: "leggin",
+    nombre: "enterizo negro casual",
+    tipo: "enterizo",
     tallas: ["M"],
     precio: 70,
-    imagen: "imagenes/27-mono.jpg"
+    imagen: "imagenes/27-enterizo.jpg"
   },
 {
     id: 28,
