@@ -129,7 +129,7 @@ const productos = [
   },
 {
     id: 20,
-    nombre: "leggin beige tela kiara",
+    nombre: "Leggin beige tela kiara",
     tipo: "top",
     tallas: ["Única"],
     precio: 40,
@@ -169,7 +169,7 @@ const productos = [
   },
 {
     id: 26,
-    nombre: "franela deportiva marrón",
+    nombre: "Franela deportiva marrón",
     tipo: "franela",
     tallas: ["Única"],
     precio: 25,
@@ -177,7 +177,7 @@ const productos = [
   },
 {
     id: 27,
-    nombre: "enterizo negro casual",
+    nombre: "Enterizo negro casual",
     tipo: "enterizo",
     tallas: ["M"],
     precio: 70,
@@ -193,7 +193,7 @@ const productos = [
   },
 {
     id: 29,
-    nombre: "leggin fucsia efecto brillante",
+    nombre: "Leggin fucsia efecto brillante",
     tipo: "leggin",
     tallas: ["Única"],
     precio: 40,
@@ -201,7 +201,7 @@ const productos = [
   },
 {
     id: 30,
-    nombre: "leggin negro apariencia cuero",
+    nombre: "Leggin negro apariencia cuero",
     tipo: "leggin",
     tallas: ["Única"],
     precio: 40,
@@ -209,7 +209,7 @@ const productos = [
   },
 {
     id: 31,
-    nombre: "top negro apariencia cuero",
+    nombre: "Top negro apariencia cuero",
     tipo: "top",
     tallas: ["S", "M"],
     precio: 25,
@@ -217,7 +217,7 @@ const productos = [
   },
 {
     id: 32,
-    nombre: "franela negra manga larga",
+    nombre: "Franela negra manga larga",
     tipo: "franela",
     tallas: [ "M"],
     precio: 25,
@@ -241,7 +241,7 @@ const productos = [
   },
 {
     id: 35,
-    nombre: "short negro plisado",
+    nombre: "Short negro plisado",
     tipo: "short",
     tallas: ["M"],
     precio: 35,
@@ -249,7 +249,7 @@ const productos = [
   },
 {
     id: 37,
-    nombre: "short negro tejido supplex",
+    nombre: "Short negro tejido supplex",
     tipo: "short",
     tallas: ["Única"],
     precio: 30,
@@ -257,7 +257,7 @@ const productos = [
   },
 {
     id: 38,
-    nombre: "conjunto púrpura efecto brillante",
+    nombre: "Conjunto púrpura efecto brillante",
     tipo: ["leggin","top","conjunto"],
     tallas: ["Única"],
     precio: 70,
@@ -265,7 +265,7 @@ const productos = [
   },
 {
     id: 39,
-    nombre: "conjunto azul tela jacquard",
+    nombre: "Conjunto azul tela jacquard",
     tipo: ["leggin","top","conjunto"],
     tallas: ["Única"],
     precio: 50,
@@ -273,7 +273,7 @@ const productos = [
   },
 {
     id: 40,
-    nombre: "diadema deportiva",
+    nombre: "Diadema deportiva",
     tipo: ["medias"],
     tallas: ["Única"],
     precio: 15,
@@ -281,7 +281,7 @@ const productos = [
   },
 {
     id: 42,
-    nombre: "enterizo rosado corto tela supplex",
+    nombre: "Enterizo rosado corto tela supplex",
     tipo: ["enterizo"],
     tallas: ["Única"],
     precio: 50,
@@ -289,7 +289,7 @@ const productos = [
   },
 {
     id: 43,
-    nombre: "enterizo beige casual",
+    nombre: "Enterizo beige casual",
     tipo: ["enterizo"],
     tallas: ["S"],
     precio: 70,
@@ -297,7 +297,7 @@ const productos = [
   },
 {
     id: 44,
-    nombre: "enterizo verde casual",
+    nombre: "Enterizo verde casual",
     tipo: ["enterizo"],
     tallas: ["M"],
     precio: 60,
