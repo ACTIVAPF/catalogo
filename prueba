@@ -1,0 +1,774 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ACTIVA PF - Catálogo</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Climate+Crisis&display=swap" rel="stylesheet">
+
+<style>
+* {
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 16px;
+  background: #f5f5f5;
+  color: #222;
+}
+
+.encabezado {
+  max-width: 1100px;
+  margin: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+}
+
+h1 {
+  text-align: center;
+  font-family: 'Climate Crisis', sans-serif;
+  font-weight: 400;
+}
+
+#abrirCarrito {
+  border: none;
+  background: #222;
+  color: white;
+  padding: 12px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.filtros {
+  max-width: 1100px;
+  margin: 10px auto 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.grupo-filtro {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.grupo-filtro strong {
+  font-size: 14px;
+}
+
+.opciones {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+}
+
+.filtro-btn {
+  padding: 8px 13px;
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 20px;
+  cursor: pointer;
+}
+
+.filtro-btn.activo {
+  background: #222;
+  color: white;
+  border-color: #222;
+}
+
+.catalogo {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+  gap: 12px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.prenda {
+  background: white;
+  border-radius: 10px;
+  padding: 8px;
+}
+
+.prenda img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 6px;
+  display: block;
+}
+
+.prenda h2 {
+  font-size: 16px;
+  margin-bottom: 8px;
+}
+
+.precio {
+  font-weight: bold;
+}
+
+.tallas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+  margin: 10px 0;
+}
+
+.talla-etiqueta {
+  border: 1px solid #bbb;
+  border-radius: 4px;
+  padding: 5px 9px;
+  font-size: 12px;
+  font-weight: bold;
+}
+
+.agregar {
+  width: 100%;
+  padding: 11px;
+  background: #222;
+  color: white;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+#vacio {
+  text-align: center;
+}
+
+#ventanaCarrito,
+#ventanaTalla {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,.5);
+  z-index: 10;
+  justify-content: center;
+  align-items: center;
+  padding: 15px;
+}
+
+.contenido-modal {
+  background: white;
+  width: 100%;
+  max-width: 450px;
+  max-height: 85vh;
+  overflow-y: auto;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.carrito-producto {
+  border-bottom: 1px solid #ddd;
+  padding: 12px 0;
+}
+
+.carrito-producto h3 {
+  margin: 0 0 6px;
+  font-size: 16px;
+}
+
+.controles {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.controles button,
+.cerrar,
+.opcion-talla {
+  padding: 8px 12px;
+  cursor: pointer;
+}
+
+.eliminar {
+  margin-left: auto;
+  color: #b00020;
+}
+
+.total {
+  font-size: 20px;
+  font-weight: bold;
+  text-align: right;
+}
+
+.boton-whatsapp {
+  width: 100%;
+  padding: 14px;
+  background: #25D366;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-size: 16px;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.cerrar {
+  border: none;
+  border-radius: 6px;
+  background: #eee;
+}
+
+.opcion-talla {
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  background: white;
+  margin: 5px;
+}
+
+@media (min-width: 700px) {
+  .catalogo {
+    grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+  }
+}
+.acciones { display: flex; gap: 8px; }
+#abrirBusqueda {
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+#buscador {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  font-size: 16px;
+}
+#buscador[hidden] { display: none; }
+</style>
+</head>
+
+<body>
+
+<div class="encabezado">
+  <h1>ACTIVA PF</h1>
+  <div class="acciones">
+    <button id="abrirBusqueda" aria-label="Buscar">🔍</button>
+    <button id="abrirCarrito">
+      🛒 Carrito (<span id="contador">0</span>)
+    </button>
+  </div>
+</div>
+<input type="search" id="buscador" placeholder="Buscar prendas..." hidden>
+
+<div class="filtros">
+
+  <div class="grupo-filtro">
+    <strong>Categoría:</strong>
+    <div class="opciones" id="filtrosTipo"></div>
+  </div>
+
+  <div class="grupo-filtro">
+    <strong>Talla:</strong>
+    <div class="opciones" id="filtrosTalla"></div>
+  </div>
+
+</div>
+
+<p id="vacio" hidden>
+  No hay prendas con esos filtros.
+</p>
+
+<div class="catalogo" id="catalogo"></div>
+
+<!-- Ventana para seleccionar talla -->
+
+<div id="ventanaTalla">
+  <div class="contenido-modal">
+    <h2>Selecciona una talla</h2>
+    <p id="nombrePrenda"></p>
+    <div id="opcionesTalla"></div>
+    <br>
+    <button class="cerrar" id="cerrarTalla">Cancelar</button>
+  </div>
+</div>
+
+<!-- Ventana del carrito -->
+
+<div id="ventanaCarrito">
+  <div class="contenido-modal">
+
+    <h2>Mi carrito</h2>
+
+    <div id="listaCarrito"></div>
+
+    <p class="total" id="total"></p>
+
+    <button class="boton-whatsapp" id="enviarWhatsApp">
+      Enviar pedido por WhatsApp
+    </button>
+
+    <br><br>
+
+    <button class="cerrar" id="vaciarCarrito">
+      Vaciar carrito
+    </button>
+
+    <br><br>
+    <button class="cerrar" id="cerrarCarrito">
+      Seguir comprando
+    </button>
+
+  </div>
+</div>
+
+<script src="productos.js"></script>
+
+<script>
+
+const WHATSAPP = "584128892830";
+
+const catalogo = document.getElementById("catalogo");
+const vacio = document.getElementById("vacio");
+
+let carrito = JSON.parse(
+  localStorage.getItem("carritoActivaPF") || "[]"
+);
+
+let filtroTipo = "todos";
+let filtroTalla = "todas";
+let productoPendiente = null;
+
+// Obtener tallas de cada producto
+function obtenerTallas(prenda) {
+  return prenda.tallas || [prenda.talla];
+}
+
+// Crear filtros de categoría
+function crearFiltros() {
+
+  const categorias = [
+    ["todos", "Todas"],
+    ["chaqueta", "Chaquetas y buzos"],
+    ["conjunto", "Conjuntos"],
+    ["enterizo", "Enterizos"],
+    ["franela", "Franelas"],
+    ["medias", "Medias y accesorios"],
+    ["leggin", "Leggins"],
+    ["short", "Shorts"],
+    ["top", "Tops"],
+    ["vestido", "Vestidos"]
+  ];
+
+  const contenedor = document.getElementById("filtrosTipo");
+  contenedor.innerHTML = "";
+
+  categorias.forEach(([valor, texto]) => {
+
+    const boton = document.createElement("button");
+    boton.className = "filtro-btn";
+    boton.textContent = texto;
+
+    if (valor === filtroTipo) boton.classList.add("activo");
+
+    boton.addEventListener("click", () => {
+      filtroTipo = valor;
+      crearFiltros();
+      filtrar();
+    });
+
+    contenedor.appendChild(boton);
+
+  });
+
+  const tallas = ["todas", "S", "M", "L", "Única"];
+  const contenedorTallas = document.getElementById("filtrosTalla");
+
+  contenedorTallas.innerHTML = "";
+
+  tallas.forEach(valor => {
+
+    const boton = document.createElement("button");
+    boton.className = "filtro-btn";
+    boton.textContent = valor === "todas" ? "Todas" : valor;
+
+    if (valor === filtroTalla) boton.classList.add("activo");
+
+    boton.addEventListener("click", () => {
+      filtroTalla = valor;
+      crearFiltros();
+      filtrar();
+    });
+
+    contenedorTallas.appendChild(boton);
+
+  });
+
+}
+
+// Mostrar productos
+function mostrarProductos(lista) {
+
+  catalogo.innerHTML = "";
+
+  lista.forEach(prenda => {
+
+    const tarjeta = document.createElement("div");
+    tarjeta.className = "prenda";
+
+    const imagen = document.createElement("img");
+    imagen.src = prenda.imagen;
+    imagen.alt = prenda.nombre;
+    imagen.loading = "lazy";
+
+    const nombre = document.createElement("h2");
+    nombre.textContent = prenda.nombre;
+
+    const precio = document.createElement("p");
+    precio.className = "precio";
+    precio.textContent = "$" + prenda.precio;
+
+    const tallas = document.createElement("div");
+    tallas.className = "tallas";
+
+    obtenerTallas(prenda).forEach(t => {
+      const etiqueta = document.createElement("span");
+      etiqueta.className = "talla-etiqueta";
+      etiqueta.textContent = t;
+      tallas.appendChild(etiqueta);
+    });
+
+    const boton = document.createElement("button");
+    boton.className = "agregar";
+    boton.textContent = "Añadir al carrito";
+
+    boton.addEventListener("click", () => {
+      seleccionarTalla(prenda);
+    });
+
+    tarjeta.append(imagen, nombre, precio, tallas, boton);
+
+    catalogo.appendChild(tarjeta);
+
+  });
+
+  vacio.hidden = lista.length > 0;
+
+}
+// Búsqueda
+const buscador = document.getElementById("buscador");
+
+const sinonimos = {
+  franela: "camiseta playera",
+  leggin: "licra",
+  short: "bermuda",
+  chaqueta: "sueter sudadera abrigo buzo",
+  conjunto: "set",
+  medias: "calcetines accesorios"
+};
+
+// Pasa a minúsculas, quita acentos y separa en palabras
+function limpiar(texto) {
+  return texto.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(p => p);
+}
+
+// Cuenta cuántas letras hay que cambiar para ir de a hasta b
+function distancia(a, b) {
+  let fila = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      nueva[j] = Math.min(nueva[j - 1] + 1, fila[j] + 1, fila[j - 1] + costo);
+    }
+    fila = nueva;
+  }
+  return fila[b.length];
+}
+
+function coincide(prenda) {
+  let texto = prenda.nombre;
+  [].concat(prenda.tipo).forEach(t => {
+    texto += " " + t + " " + (sinonimos[t] || "");
+  });
+  const palabras = limpiar(texto);
+
+  return limpiar(buscador.value).every(buscada => {
+    // Palabras largas toleran más errores
+    const margen = buscada.length >= 7 ? 2 : buscada.length >= 4 ? 1 : 0;
+    return palabras.some(p =>
+      p.startsWith(buscada) || distancia(buscada, p) <= margen
+    );
+  });
+}
+
+document.getElementById("abrirBusqueda").addEventListener("click", () => {
+  buscador.hidden = !buscador.hidden;
+  if (buscador.hidden) buscador.value = "";
+  else buscador.focus();
+  filtrar();
+});
+
+buscador.addEventListener("input", filtrar);
+// Filtrar catálogo
+function filtrar() {
+
+  const resultado = productos.filter(prenda => {
+
+    const tipos = Array.isArray(prenda.tipo)
+      ? prenda.tipo
+      : [prenda.tipo];
+
+    const tallas = obtenerTallas(prenda);
+
+    const okTipo =
+      filtroTipo === "todos" ||
+      tipos.includes(filtroTipo);
+
+    const okTalla =
+      filtroTalla === "todas" ||
+      tallas.includes(filtroTalla);
+
+      return okTipo && okTalla && coincide(prenda);
+
+  });
+
+  mostrarProductos(resultado);
+
+}
+
+// Seleccionar talla antes de añadir
+function seleccionarTalla(prenda) {
+
+  const tallas = obtenerTallas(prenda);
+
+  if (tallas.length === 1) {
+    agregarAlCarrito(prenda, tallas[0]);
+    return;
+  }
+
+  productoPendiente = prenda;
+
+  document.getElementById("nombrePrenda").textContent =
+    prenda.nombre;
+
+  const opciones = document.getElementById("opcionesTalla");
+  opciones.innerHTML = "";
+
+  tallas.forEach(t => {
+
+    const boton = document.createElement("button");
+    boton.className = "opcion-talla";
+    boton.textContent = "Talla " + t;
+
+    boton.addEventListener("click", () => {
+      agregarAlCarrito(productoPendiente, t);
+      cerrarVentanaTalla();
+    });
+
+    opciones.appendChild(boton);
+
+  });
+
+  document.getElementById("ventanaTalla").style.display = "flex";
+
+}
+
+function cerrarVentanaTalla() {
+  document.getElementById("ventanaTalla").style.display = "none";
+  productoPendiente = null;
+}
+
+document.getElementById("cerrarTalla").addEventListener(
+  "click",
+  cerrarVentanaTalla
+);
+
+// Añadir al carrito
+function agregarAlCarrito(prenda, talla) {
+
+  const existente = carrito.find(item =>
+    item.id === prenda.id &&
+    item.talla === talla
+  );
+
+  if (existente) {
+    existente.cantidad++;
+  } else {
+    carrito.push({
+      id: prenda.id,
+      nombre: prenda.nombre,
+      talla: talla,
+      precio: Number(prenda.precio),
+      cantidad: 1
+    });
+  }
+
+  guardarCarrito();
+  actualizarCarrito();
+
+  alert("Prenda añadida al carrito.");
+
+}
+
+// Guardar carrito
+function guardarCarrito() {
+  localStorage.setItem(
+    "carritoActivaPF",
+    JSON.stringify(carrito)
+  );
+}
+
+// Actualizar carrito
+function actualizarCarrito() {
+
+  const cantidad = carrito.reduce(
+    (suma, item) => suma + item.cantidad,
+    0
+  );
+
+  document.getElementById("contador").textContent = cantidad;
+
+  const lista = document.getElementById("listaCarrito");
+  lista.innerHTML = "";
+
+  carrito.forEach((item, indice) => {
+
+    const producto = document.createElement("div");
+    producto.className = "carrito-producto";
+
+    const nombre = document.createElement("h3");
+    nombre.textContent = item.nombre;
+
+    const detalle = document.createElement("p");
+    detalle.textContent =
+      "Talla: " + item.talla +
+      " | Precio: $" + item.precio;
+
+    const controles = document.createElement("div");
+    controles.className = "controles";
+
+    const menos = document.createElement("button");
+    menos.textContent = "−";
+    menos.addEventListener("click", () => cambiarCantidad(indice, -1));
+
+    const numero = document.createElement("span");
+    numero.textContent = item.cantidad;
+
+    const mas = document.createElement("button");
+    mas.textContent = "+";
+    mas.addEventListener("click", () => cambiarCantidad(indice, 1));
+
+    const eliminar = document.createElement("button");
+    eliminar.textContent = "Eliminar";
+    eliminar.className = "eliminar";
+
+    eliminar.addEventListener("click", () => {
+      carrito.splice(indice, 1);
+      guardarCarrito();
+      actualizarCarrito();
+    });
+
+    controles.append(menos, numero, mas, eliminar);
+    producto.append(nombre, detalle, controles);
+    lista.appendChild(producto);
+
+  });
+
+  const total = carrito.reduce(
+    (suma, item) => suma + item.precio * item.cantidad,
+    0
+  );
+
+  document.getElementById("total").textContent =
+    "Total: $" + total.toFixed(2);
+
+  if (carrito.length === 0) {
+    lista.textContent = "Tu carrito está vacío.";
+  }
+
+}
+
+// Modificar cantidades
+function cambiarCantidad(indice, cambio) {
+
+  carrito[indice].cantidad += cambio;
+
+  if (carrito[indice].cantidad <= 0) {
+    carrito.splice(indice, 1);
+  }
+
+  guardarCarrito();
+  actualizarCarrito();
+
+}
+
+// Vaciar carrito
+document.getElementById("vaciarCarrito").addEventListener("click", () => {
+  if (carrito.length === 0) return;
+
+  if (confirm("¿Seguro que quieres vaciar el carrito?")) {
+    carrito = [];
+    guardarCarrito();
+    actualizarCarrito();
+  }
+});
+// Abrir y cerrar carrito
+document.getElementById("abrirCarrito").addEventListener("click", () => {
+  document.getElementById("ventanaCarrito").style.display = "flex";
+});
+
+document.getElementById("cerrarCarrito").addEventListener("click", () => {
+  document.getElementById("ventanaCarrito").style.display = "none";
+});
+
+// Enviar pedido a WhatsApp
+document.getElementById("enviarWhatsApp").addEventListener("click", () => {
+
+  if (carrito.length === 0) {
+    alert("Tu carrito está vacío.");
+    return;
+  }
+
+  let mensaje = "Hola ACTIVA PF, estoy interesado en los siguientes productos:\n\n";
+
+  carrito.forEach(item => {
+
+    mensaje +=
+      item.nombre +
+      "\nTalla: " + item.talla +
+      "\nCantidad: " + item.cantidad +
+      "\nPrecio: $" + item.precio +
+      "\n\n";
+
+  });
+
+  const total = carrito.reduce(
+    (suma, item) => suma + item.precio * item.cantidad,
+    0
+  );
+
+  mensaje += "TOTAL: $" + total.toFixed(2);
+  mensaje += "\n\nQuisiera consultar la disponibilidad. ¡Gracias!";
+
+  const url =
+    "https://wa.me/" + WHATSAPP +
+    "?text=" + encodeURIComponent(mensaje);
+
+  window.open(url, "_blank");
+
+});
+
+// Iniciar página
+crearFiltros();
+filtrar();
+actualizarCarrito();
+
+</script>
+
+</body>
+</html>
