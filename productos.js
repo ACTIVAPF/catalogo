@@ -1,5 +1,21 @@
 const productos = [
     {
+    id: 5,
+    nombre: "Top rosado jacquard",
+    tipo: "top",
+    tallas: ["S"],
+    precio: 25,
+    imagen: "imagenes/5-top.jpg"
+  },
+{
+    id: 6,
+    nombre: "Top negro cuello alto",
+    tipo: "top",
+    tallas: ["M"],
+    precio: 17,
+    imagen: "imagenes/6-top.jpg"
+  },
+    {
     id: 1,
     nombre: "Short negro efecto cuero",
     tipo: "short",
@@ -30,22 +46,6 @@ const productos = [
     tallas: ["S"],
     precio: 28,
     imagen: "imagenes/4-top.jpg"
-  },
-{
-    id: 5,
-    nombre: "Top rosado jacquard",
-    tipo: "top",
-    tallas: ["S"],
-    precio: 25,
-    imagen: "imagenes/5-top.jpg"
-  },
-{
-    id: 6,
-    nombre: "Top negro cuello alto",
-    tipo: "top",
-    tallas: ["M"],
-    precio: 17,
-    imagen: "imagenes/6-top.jpg"
   },
 {
     id: 7,
