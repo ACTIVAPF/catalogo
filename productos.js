@@ -184,4 +184,140 @@ const productos = [
     precio: 65,
     imagen: "imagenes/25-enterizo.jpg"
   },
+{
+    id: 26,
+    nombre: "franela deportiva marrón",
+    tipo: "franela",
+    tallas: ["Única"],
+    precio: 25,
+    imagen: "imagenes/26-franela.jpg"
+  },
+{
+    id: 27,
+    nombre: "mono negro casual",
+    tipo: "leggin",
+    tallas: ["M"],
+    precio: 70,
+    imagen: "imagenes/27-mono.jpg"
+  },
+{
+    id: 28,
+    nombre: "Top negro efecto brillante",
+    tipo: "top",
+    tallas: ["M"],
+    precio: 30,
+    imagen: "imagenes/28-top.jpg"
+  },
+{
+    id: 29,
+    nombre: "leggin fucsia efecto brillante",
+    tipo: "leggin",
+    tallas: ["Única"],
+    precio: 40,
+    imagen: "imagenes/29-leggin.jpg"
+  },
+{
+    id: 30,
+    nombre: "leggin negro apariencia cuero",
+    tipo: "leggin",
+    tallas: ["Única"],
+    precio: 40,
+    imagen: "imagenes/30-leggin.jpg"
+  },
+{
+    id: 31,
+    nombre: "top negro apariencia cuero",
+    tipo: "top",
+    tallas: ["S", "M"],
+    precio: 25,
+    imagen: "imagenes/31-top.jpg"
+  },
+{
+    id: 32,
+    nombre: "franela negra manga larga",
+    tipo: "franela",
+    tallas: [ "M"],
+    precio: 25,
+    imagen: "imagenes/32-franela.jpg"
+  },
+{
+    id: 33,
+    nombre: "Top negro tela supplex",
+    tipo: "top",
+    tallas: [ "S"],
+    precio: 20,
+    imagen: "imagenes/32-franela.jpg"
+  },
+{
+    id: 34,
+    nombre: "Conjunto gris apariencia cuero",
+    tipo: ["conjunto", "franela", "leggin"],
+    tallas: [ "M"],
+    precio: 70,
+    imagen: "imagenes/34-conjunto.jpg"
+  },
+{
+    id: 35,
+    nombre: "short negro plisado",
+    tipo: "short",
+    tallas: ["M"],
+    precio: 35,
+    imagen: "imagenes/35-short.jpg"
+  },
+{
+    id: 37,
+    nombre: "short negro tejido supplex",
+    tipo: "short",
+    tallas: ["Única"],
+    precio: 30,
+    imagen: "imagenes/37-short.jpg"
+  },
+{
+    id: 38,
+    nombre: "conjunto púrpura efecto brillante",
+    tipo: ["leggin","top","conjunto"],
+    tallas: ["Única"],
+    precio: 70,
+    imagen: "imagenes/38-conjunto.jpg"
+  },
+{
+    id: 39,
+    nombre: "conjunto azul tela jacquard",
+    tipo: ["leggin","top","conjunto"],
+    tallas: ["Única"],
+    precio: 50,
+    imagen: "imagenes/39-conjunto.jpg"
+  },
+{
+    id: 40,
+    nombre: "diadema deportiva",
+    tipo: ["medias"],
+    tallas: ["Única"],
+    precio: 15,
+    imagen: "imagenes/40-diadema.jpg"
+  },
+{
+    id: 42,
+    nombre: "enterizo rosado corto tela supplex",
+    tipo: ["enterizo"],
+    tallas: ["Única"],
+    precio: 50,
+    imagen: "imagenes/42-enterizo.jpg"
+  },
+{
+    id: 43,
+    nombre: "enterizo beige casual",
+    tipo: ["enterizo"],
+    tallas: ["S"],
+    precio: 70,
+    imagen: "imagenes/43-enterizo.jpg"
+  },
+{
+    id: 44,
+    nombre: "enterizo verde casual",
+    tipo: ["enterizo"],
+    tallas: ["M"],
+    precio: 60,
+    imagen: "imagenes/44-enterizo.jpg"
+  },
 ];
