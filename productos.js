@@ -229,7 +229,7 @@ const productos = [
     tipo: "top",
     tallas: [ "S"],
     precio: 20,
-    imagen: "imagenes/32-franela.jpg"
+    imagen: "imagenes/33-top.jpg"
   },
 {
     id: 34,
