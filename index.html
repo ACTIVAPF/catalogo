@@ -30,9 +30,11 @@ body {
 }
 
 h1 {
-  text-align: center;
+  text-align: left;
   font-family: 'Climate Crisis', sans-serif;
   font-weight: 400;
+  font-size: clamp(20px, 6.5vw, 32px);
+  white-space: nowrap;
 }
 
 #abrirCarrito {
@@ -231,6 +233,26 @@ h1 {
     grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
   }
 }
+.acciones { display: flex; gap: 8px; }
+#abrirBusqueda {
+  border: 1px solid #ccc;
+  background: white;
+  border-radius: 8px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+#buscador {
+  display: block;
+  width: 100%;
+  max-width: 1100px;
+  margin: 0 auto 12px;
+  padding: 10px;
+  font-size: 16px;
+}
+#buscador[hidden] { display: none; }
+@media (max-width: 500px) {
+  .texto-carrito { display: none; }
+}
 </style>
 </head>
 
@@ -238,10 +260,14 @@ h1 {
 
 <div class="encabezado">
   <h1>ACTIVA PF</h1>
-  <button id="abrirCarrito">
-    🛒 Carrito (<span id="contador">0</span>)
-  </button>
+  <div class="acciones">
+    <button id="abrirBusqueda" aria-label="Buscar">🔍</button>
+    <button id="abrirCarrito">
+      🛒 <span class="texto-carrito">Carrito</span> (<span id="contador">0</span>)
+    </button>
+  </div>
 </div>
+<input type="search" id="buscador" placeholder="Buscar prendas..." hidden>
 
 <div class="filtros">
 
@@ -437,7 +463,62 @@ function mostrarProductos(lista) {
   vacio.hidden = lista.length > 0;
 
 }
+// Búsqueda
+const buscador = document.getElementById("buscador");
 
+const sinonimos = {
+  franela: "camiseta playera",
+  leggin: "licra",
+  short: "bermuda",
+  chaqueta: "sueter sudadera abrigo buzo",
+  conjunto: "set",
+  medias: "calcetines accesorios"
+};
+
+// Pasa a minúsculas, quita acentos y separa en palabras
+function limpiar(texto) {
+  return texto.toLowerCase().normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter(p => p);
+}
+
+// Cuenta cuántas letras hay que cambiar para ir de a hasta b
+function distancia(a, b) {
+  let fila = Array.from({ length: b.length + 1 }, (_, i) => i);
+  for (let i = 1; i <= a.length; i++) {
+    const nueva = [i];
+    for (let j = 1; j <= b.length; j++) {
+      const costo = a[i - 1] === b[j - 1] ? 0 : 1;
+      nueva[j] = Math.min(nueva[j - 1] + 1, fila[j] + 1, fila[j - 1] + costo);
+    }
+    fila = nueva;
+  }
+  return fila[b.length];
+}
+
+function coincide(prenda) {
+  let texto = prenda.nombre;
+  [].concat(prenda.tipo).forEach(t => {
+    texto += " " + t + " " + (sinonimos[t] || "");
+  });
+  const palabras = limpiar(texto);
+
+  return limpiar(buscador.value).every(buscada => {
+    // Palabras largas toleran más errores
+    const margen = buscada.length >= 7 ? 2 : buscada.length >= 4 ? 1 : 0;
+    return palabras.some(p =>
+      p.startsWith(buscada) || distancia(buscada, p) <= margen
+    );
+  });
+}
+
+document.getElementById("abrirBusqueda").addEventListener("click", () => {
+  buscador.hidden = !buscador.hidden;
+  if (buscador.hidden) buscador.value = "";
+  else buscador.focus();
+  filtrar();
+});
+
+buscador.addEventListener("input", filtrar);
 // Filtrar catálogo
 function filtrar() {
 
@@ -457,7 +538,7 @@ function filtrar() {
       filtroTalla === "todas" ||
       tallas.includes(filtroTalla);
 
-    return okTipo && okTalla;
+      return okTipo && okTalla && coincide(prenda);
 
   });
 
