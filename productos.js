@@ -66,7 +66,7 @@ const productos = [
 {
     id: 10,
     nombre: "Conjunto naranja sin costura",
-    tipo: ["top","leggin,"conjunto"],
+    tipo: ["leggin","top","conjunto"],
     tallas: ["Única"],
     precio: 50,
     imagen: "imagenes/10-conjunto.jpg"
