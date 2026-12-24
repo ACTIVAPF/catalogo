@@ -135,15 +135,6 @@ const productos = [
     precio: 40,
     imagen: "imagenes/20-leggin.jpg"
   },
-
- {
-    id: 21,
-    nombre: "Top negro tela supplex",
-    tipo: "top",
-    tallas: ["S"],
-    precio: 16,
-    imagen: "imagenes/21-top.jpg"
-  },
  {
     id: 22,
     nombre: "Top verde",
