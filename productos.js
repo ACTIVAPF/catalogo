@@ -65,19 +65,11 @@ const productos = [
   },
 {
     id: 10,
-    nombre: "Top naranja sin costura",
-    tipo: "top",
+    nombre: "Conjunto naranja sin costura",
+    tipo: ["top","leggin,"conjunto"],
     tallas: ["Única"],
-    precio: 20,
-    imagen: "imagenes/10-top.jpg"
-  },
-{
-    id: 11,
-    nombre: "Leggin naranja sin costura",
-    tipo: "leggin",
-    tallas: ["Única"],
-    precio: 30,
-    imagen: "imagenes/11-leggin.jpg"
+    precio: 50,
+    imagen: "imagenes/10-conjunto.jpg"
   },
 {
     id: 12,
