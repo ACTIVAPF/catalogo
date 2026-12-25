@@ -122,7 +122,7 @@ const productos = [
 {
     id: 18,
     nombre: "Manguito deportivo negro",
-    tipo: "chaquetas",
+    tipo: "chaqueta",
     tallas: ["Única"],
     precio: 15,
     imagen: "imagenes/18-manguito.jpg"
@@ -130,7 +130,7 @@ const productos = [
 {
     id: 20,
     nombre: "Leggin beige tela kiara",
-    tipo: "top",
+    tipo: "leggin",
     tallas: ["Única"],
     precio: 40,
     imagen: "imagenes/20-leggin.jpg"
@@ -263,4 +263,4 @@ const productos = [
     precio: 70,
     imagen: "imagenes/43-enterizo.jpg"
   },
-]:
+];
