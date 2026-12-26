@@ -137,7 +137,7 @@ const productos = [
   },
  {
     id: 22,
-    nombre: "Top verde",
+    nombre: "Top verde manga larga",
     tipo: "top",
     tallas: ["M"],
     precio: 30,
